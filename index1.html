@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <!-- CRITICAL FOR MOBILE -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <style>
+      :root {
+        /* Jeeves Theme Colors */
+        --primary-blue: #004792;
+        --secondary-blue: #003366;
+        --accent-yellow: #FFC200;
+        --yellow-hover: #E6AF00;
+        --bg-color: #F4F7F9;
+        --text-main: #333333;
+        --text-muted: #666666;
+        --card-bg: #FFFFFF;
+      }
+
+      * { 
+        box-sizing: border-box; 
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+      }
+      
+      body { 
+        margin: 0; 
+        padding: 0; 
+        background-color: var(--bg-color); 
+        color: var(--text-main);
+      }
+      
+      /* Branded Header */
+      .header {
+        background-color: var(--primary-blue);
+        color: #ffffff;
+        padding: 25px 20px 20px;
+        text-align: center;
+        border-bottom: 5px solid var(--accent-yellow);
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 4px 10px rgba(0, 71, 146, 0.2);
+        margin-bottom: 25px;
+      }
+
+      .header h2 { 
+        margin: 0; 
+        font-size: 24px; 
+        font-weight: 700; 
+        letter-spacing: 0.5px;
+      }
+      
+      .header p {
+        margin: 5px 0 0 0;
+        font-size: 13px;
+        color: #e0eaff;
+        opacity: 0.9;
+      }
+
+      .container {
+        padding: 0 15px 30px 15px;
+        max-width: 500px;
+        margin: 0 auto;
+      }
+      
+      /* Modern Card Layout */
+      .form-group { 
+        margin-bottom: 18px; 
+        background: var(--card-bg);
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        border-left: 4px solid var(--primary-blue);
+        transition: transform 0.2s ease;
+      }
+      
+      /* Distinct styling for upload cards */
+      .upload-group {
+        border-left: 4px solid var(--accent-yellow);
+        background-color: #fffdf5;
+      }
+
+      label { 
+        display: block; 
+        font-weight: 700; 
+        margin-bottom: 10px; 
+        font-size: 14px;
+        color: var(--primary-blue);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      
+      /* Sleek Inputs */
+      select, input[type="text"], textarea { 
+        width: 100%; 
+        padding: 14px; 
+        font-size: 16px; 
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        background-color: #fafbfc;
+        color: var(--text-main);
+        transition: all 0.3s ease;
+        -webkit-appearance: none; /* Removes native iOS styling */
+      }
+
+      /* Custom dropdown arrow for mobile */
+      select {
+        background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23004792%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+        background-repeat: no-repeat;
+        background-position: right 15px top 50%;
+        background-size: 12px auto;
+      }
+      
+      /* Input Focus States */
+      select:focus, input[type="text"]:focus, textarea:focus {
+        border-color: var(--primary-blue);
+        box-shadow: 0 0 0 3px rgba(0, 71, 146, 0.15);
+        outline: none;
+        background-color: #ffffff;
+      }
+      
+      textarea { resize: vertical; }
+
+      input[type="file"] {
+        width: 100%;
+        font-size: 14px;
+        color: var(--text-muted);
+        padding: 10px 0;
+      }
+      
+      /* High-Contrast Action Button */
+      button { 
+        padding: 18px 20px; 
+        background: var(--accent-yellow); 
+        color: var(--secondary-blue); 
+        border: none; 
+        border-radius: 30px; /* Pill shape */
+        cursor: pointer; 
+        font-size: 18px; 
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        width: 100%; 
+        margin-top: 15px;
+        box-shadow: 0 6px 12px rgba(255, 194, 0, 0.3);
+        transition: all 0.2s ease;
+      }
+      
+      button:active { 
+        background: var(--yellow-hover); 
+        transform: scale(0.97); 
+        box-shadow: 0 2px 6px rgba(255, 194, 0, 0.3);
+      }
+      
+      button:disabled { 
+        background: #e2e8f0; 
+        color: #94a3b8;
+        box-shadow: none;
+        cursor: not-allowed; 
+        transform: none;
+      }
+      
+      /* Status Message Styling */
+      #status { 
+        margin-top: 25px; 
+        padding: 15px;
+        border-radius: 8px;
+        font-weight: bold; 
+        font-size: 15px;
+        text-align: center; 
+        display: none; /* Hidden until activated */
+      }
+
+      .status-loading { background: #e0f2fe; color: #0369a1; display: block !important; border: 1px solid #bae6fd;}
+      .status-success { background: #dcfce7; color: #15803d; display: block !important; border: 1px solid #bbf7d0;}
+      .status-error { background: #fee2e2; color: #b91c1c; display: block !important; border: 1px solid #fecaca;}
+    </style>
+  </head>
+  <body>
+    
+    <div class="header">
+      <h2>ST OTP Request Form</h2>
+      <p>Jeeves Consumer Services</p>
+    </div>
+    
+    <div class="container">
+      <form id="myForm">
+        
+        <div class="form-group">
+          <label>1. Category</label>
+          <select id="category" required>
+            <option value="">Select Category...</option>
+            <option value="TV">Television (TV)</option>
+            <option value="AC">Air Conditioner (AC)</option>
+            <option value="WM">Washing Machine (WM)</option>
+            <option value="REF">Refrigerator (REF)</option>
+            <option value="FUR">Furniture (FUR)</option>
+            <option value="OTHERS">Others</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>2. Type of Visit</label>
+          <select id="visitType" required>
+            <option value="">Select Visit Type...</option>
+            <option value="Installation">Installation</option>
+            <option value="Uninstallation">Uninstallation</option>
+            <option value="Techvisit">Tech Visit</option>
+            <option value="Repair visit">Repair Visit</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>3. Product Serial Number</label>
+          <input type="text" id="serialNum" placeholder="Scan or enter S/N..." required>
+        </div>
+
+        <div class="form-group">
+          <label>4. Customer Address</label>
+          <textarea id="address" rows="3" required placeholder="Enter complete address..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>5. Area Pincode</label>
+          <input type="text" id="pincode" required placeholder="e.g. 560001" pattern="[0-9]*" maxlength="10">
+        </div>
+        
+        <div class="form-group upload-group">
+          <label>6. Serial Number Image</label>
+          <input type="file" id="serialImg" accept="image/*" capture="environment" required>
+        </div>
+        
+        <div class="form-group upload-group">
+          <label>7. Selfie with Product</label>
+          <input type="file" id="selfieImg" accept="image/*" capture="user" required>
+        </div>
+        
+        <button type="button" id="submitBtn" onclick="processForm()">Submit Report</button>
+      </form>
+      
+      <div id="status"></div>
+    </div>
+
+    <script>
+      function setStatus(message, type) {
+        const statusDiv = document.getElementById('status');
+        statusDiv.innerText = message;
+        statusDiv.className = ''; // reset classes
+        if (type === 'loading') statusDiv.classList.add('status-loading');
+        else if (type === 'success') statusDiv.classList.add('status-success');
+        else if (type === 'error') statusDiv.classList.add('status-error');
+        statusDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      function getBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.readAsDataURL(file);
+          reader.onload = () => resolve({
+            name: file.name,
+            mimeType: file.type,
+            data: reader.result.split(',')[1] 
+          });
+          reader.onerror = error => reject(error);
+        });
+      }
+
+      async function processForm() {
+        const btn = document.getElementById('submitBtn');
+        
+        const category = document.getElementById('category').value;
+        const visitType = document.getElementById('visitType').value;
+        const serialNum = document.getElementById('serialNum').value.trim();
+        const address = document.getElementById('address').value.trim();
+        const pincode = document.getElementById('pincode').value.trim();
+        const file1 = document.getElementById('serialImg').files[0];
+        const file2 = document.getElementById('selfieImg').files[0];
+
+        if (!category || !visitType || !serialNum || !address || !pincode || !file1 || !file2) {
+          setStatus('Please fill out all fields and attach both images.', 'error');
+          return;
+        }
+
+        btn.disabled = true;
+        btn.innerText = 'Processing...';
+        setStatus('Processing images...', 'loading');
+
+        try {
+          const serialImgData = await getBase64(file1);
+          const selfieImgData = await getBase64(file2);
+
+          setStatus('Acquiring GPS location...', 'loading');
+
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+              function(position) {
+                setStatus('Uploading report to server...', 'loading');
+                
+                const data = {
+                  category: category,
+                  visitType: visitType,
+                  serialNum: serialNum,
+                  address: address,
+                  pincode: pincode,
+                  serialImg: serialImgData,
+                  selfieImg: selfieImgData,
+                  latitude: position.coords.latitude,
+                  longitude: position.coords.longitude
+                };
+                
+                google.script.run
+                  .withSuccessHandler(function(response) {
+                    setStatus('Report submitted successfully!', 'success');
+                    document.getElementById('myForm').reset();
+                    btn.disabled = false;
+                    btn.innerText = 'Submit Report';
+                  })
+                  .withFailureHandler(function(error) {
+                    setStatus('Error: ' + error.message, 'error');
+                    btn.disabled = false;
+                    btn.innerText = 'Submit Report';
+                  })
+                  .saveData(data);
+              },
+              function(error) {
+                setStatus('Location access denied. GPS is required.', 'error');
+                btn.disabled = false;
+                btn.innerText = 'Submit Report';
+              },
+              { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+            );
+          } else {
+            setStatus('Geolocation is not supported by your browser.', 'error');
+            btn.disabled = false;
+            btn.innerText = 'Submit Report';
+          }
+        } catch (err) {
+          setStatus('Error processing image files. Please try again.', 'error');
+          btn.disabled = false;
+          btn.innerText = 'Submit Report';
+        }
+      }
+      function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+      .setTitle('Field Service Form')
+      .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+function saveData(formData) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  
+  // 1. Point directly to your specific Google Drive folder using its ID
+  const folderId = "1ZiLJoTqRbFAkmCIuRV9BTf9uwLD0i7eu";
+  const folder = DriveApp.getFolderById(folderId);
+  
+  // 2. Decode and save the Serial Number Image
+  const blob1 = Utilities.newBlob(Utilities.base64Decode(formData.serialImg.data), formData.serialImg.mimeType, "Serial_" + formData.serialNum + "_" + formData.serialImg.name);
+  const file1 = folder.createFile(blob1);
+  const serialUrl = file1.getUrl();
+  
+  // 3. Decode and save the Selfie Image
+  const blob2 = Utilities.newBlob(Utilities.base64Decode(formData.selfieImg.data), formData.selfieImg.mimeType, "Selfie_" + formData.serialNum + "_" + formData.selfieImg.name);
+  const file2 = folder.createFile(blob2);
+  const selfieUrl = file2.getUrl();
+  
+  // 4. Append all data and image URLs to the Google Sheet
+  sheet.appendRow([
+    new Date(),           
+    formData.category,          
+    formData.visitType,          
+    formData.serialNum,          
+    serialUrl,    
+    selfieUrl,
+    formData.latitude,
+    formData.longitude
+  ]);
+  
+  return "Success";
+}
+    </script>
+  </body>
+</html>
