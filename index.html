@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+<base target="_top">
+<!-- Using Roboto to match the Jeeves/Flipkart ecosystem typography -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+/* Jeeves & Flipkart Brand Palette */
+--primary: #2874f0;        /* Signature Blue */
+--primary-hover: #1c5ebd;
+--jeeves-red: #ea232a;     /* Jeeves Classic Red */
+--bg-color: #f1f3f6;       /* Standard ecosystem background */
+--card-bg: #ffffff;
+--text-main: #212121;      /* Deep gray/black text */
+--text-muted: #878787;     /* Secondary text */
+--danger: #ea232a;
+--danger-bg: #fdf2f2;
+--success: #388e3c;
+--success-bg: #e8f5e9;
+--border: #e0e0e0;
+--radius: 4px;             /* Sharper corners for corporate feel */
+}
+
+body {
+font-family: 'Roboto', sans-serif;
+background-color: var(--bg-color);
+color: var(--text-main);
+margin: 0;
+padding: 15px;
+display: flex;
+justify-content: center;
+min-height: 100vh;
+}
+
+.app-container {
+background-color: var(--card-bg);
+width: 100%;
+max-width: 480px;
+border-radius: var(--radius);
+box-shadow: 0 2px 4px 0 rgba(0,0,0,.08);
+padding: 24px;
+box-sizing: border-box;
+border-top: 5px solid var(--jeeves-red); /* Jeeves Red Accent Top Bar */
+}
+
+.header {
+text-align: center;
+margin-bottom: 24px;
+padding-bottom: 15px;
+border-bottom: 1px solid var(--border);
+}
+
+.header h2 {
+margin: 0;
+font-size: 24px;
+font-weight: 700;
+color: var(--primary);
+letter-spacing: 0.5px;
+}
+
+.header p {
+margin: 6px 0 0;
+font-size: 13px;
+font-weight: 500;
+color: var(--text-muted);
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+
+.form-group {
+margin-bottom: 20px;
+}
+
+label {
+display: block;
+font-size: 14px;
+font-weight: 500;
+margin-bottom: 8px;
+color: var(--text-main);
+}
+
+select, input[type="text"] {
+width: 100%;
+padding: 12px 14px;
+font-size: 15px;
+font-family: 'Roboto', sans-serif;
+border: 1px solid var(--border);
+border-radius: var(--radius);
+background-color: #fff;
+box-sizing: border-box;
+transition: all 0.2s ease;
+-webkit-appearance: none;
+}
+
+/* Custom Dropdown Arrow */
+select {
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23878787'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+background-repeat: no-repeat;
+background-position: right 14px center;
+background-size: 16px;
+padding-right: 40px;
+}
+
+select:focus, input[type="text"]:focus {
+outline: none;
+border-color: var(--primary);
+box-shadow: 0 0 0 1px var(--primary);
+}
+
+/* Custom File Upload Styling */
+.file-upload-wrapper {
+position: relative;
+border: 2px dashed var(--border);
+border-radius: var(--radius);
+background-color: #fafafa;
+padding: 24px 10px;
+text-align: center;
+cursor: pointer;
+transition: all 0.2s;
+}
+
+.file-upload-wrapper:hover, .file-upload-wrapper.dragover {
+border-color: var(--primary);
+background-color: #f5f8ff;
+}
+
+.file-upload-wrapper.has-file {
+border-color: var(--success);
+background-color: var(--success-bg);
+border-style: solid;
+}
+
+.file-upload-wrapper input[type="file"] {
+position: absolute;
+top: 0; left: 0; width: 100%; height: 100%;
+opacity: 0; cursor: pointer;
+}
+
+.file-upload-icon {
+font-size: 28px;
+color: var(--primary);
+margin-bottom: 10px;
+}
+
+.file-upload-wrapper.has-file .file-upload-icon {
+color: var(--success);
+}
+
+.file-upload-text {
+font-size: 14px;
+font-weight: 500;
+color: var(--text-muted);
+}
+
+.file-upload-wrapper.has-file .file-upload-text {
+color: var(--success);
+font-weight: 700;
+}
+
+.warning-box {
+margin-top: 8px;
+background-color: var(--danger-bg);
+border: 1px solid #f8caca;
+border-radius: var(--radius);
+padding: 10px 12px;
+display: flex;
+align-items: flex-start;
+gap: 10px;
+}
+
+.warning-box span {
+color: var(--danger);
+font-size: 12px;
+font-weight: 500;
+line-height: 1.4;
+}
+
+.submit-btn {
+width: 100%;
+background-color: var(--jeeves-red); /* Using Jeeves Red for the primary call to action */
+color: white;
+border: none;
+padding: 16px;
+font-size: 16px;
+font-weight: 700;
+border-radius: var(--radius);
+cursor: pointer;
+transition: background-color 0.2s;
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 10px;
+margin-top: 30px;
+text-transform: uppercase;
+box-shadow: 0 2px 4px 0 rgba(0,0,0,.15);
+}
+
+.submit-btn:hover {
+background-color: #c9191f;
+}
+
+.submit-btn:disabled {
+background-color: #e0e0e0;
+color: var(--text-muted);
+cursor: not-allowed;
+box-shadow: none;
+}
+
+/* Spinner Animation */
+.fa-spinner {
+display: none;
+animation: spin 1s linear infinite;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+.loading .fa-spinner { display: inline-block; }
+
+/* Alert Message Area */
+#statusMessage {
+margin-top: 20px;
+padding: 14px;
+border-radius: var(--radius);
+font-size: 14px;
+font-weight: 500;
+text-align: center;
+display: none;
+}
+.status-info { background-color: #f5f8ff; color: var(--primary); border: 1px solid #c2d6ff; display: block !important; }
+.status-success { background-color: var(--success-bg); color: #2e7d32; border: 1px solid #a5d6a7; display: block !important; }
+.status-error { background-color: var(--danger-bg); color: #c62828; border: 1px solid #ef9a9a; display: block !important; }
+
+</style>
+</head>
+<body>
+
+<div class="app-container">
+<div class="header">
+<h2>Jeeves Consumer Services</h2>
+<p>A Flipkart Company • Daily Validation</p>
+</div>
+
+<form id="techForm" onsubmit="event.preventDefault(); getLocationAndSubmit();">
+
+<div class="form-group">
+<label for="category">Category</label>
+<select id="category" required>
+<option value="" disabled selected>Select Product Category</option>
+<option value="TV">TV</option>
+<option value="AC">AC</option>
+<option value="WM">Washing Machine (WM)</option>
+<option value="REF">Refrigerator (REF)</option>
+<option value="FURN">Furniture (FURN)</option>
+<option value="Others">Others</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="visitType">Type of Visit</label>
+<select id="visitType" required>
+<option value="" disabled selected>Select Visit Type</option>
+<option value="Installation">Installation</option>
+<option value="Uninstallation">Uninstallation</option>
+<option value="Techvisit">Techvisit</option>
+<option value="Repair Visit">Repair Visit</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="serialNo">Product Serial Number</label>
+<input type="text" id="serialNo" placeholder="Enter Serial Number" required autocomplete="off">
+</div>
+
+<!-- File Upload 1 -->
+<div class="form-group">
+<label>Serial Number Image</label>
+<div class="file-upload-wrapper" id="wrap-serial">
+<i class="fa-solid fa-camera file-upload-icon" id="icon-serial"></i>
+<div class="file-upload-text" id="text-serial">Tap to capture or upload image</div>
+<input type="file" id="serialImage" accept="image/*" capture="environment" required onchange="handleFileSelect(this, 'wrap-serial', 'icon-serial', 'text-serial')">
+</div>
+<div class="warning-box">
+<span>⚠️ Uploading fake images and blank images will not provide OTP to you, upload the correct image.</span>
+</div>
+</div>
+
+<!-- File Upload 2 -->
+<div class="form-group">
+<label>Selfie with Product</label>
+<div class="file-upload-wrapper" id="wrap-selfie">
+<i class="fa-solid fa-user-circle file-upload-icon" id="icon-selfie"></i>
+<div class="file-upload-text" id="text-selfie">Tap to take a selfie</div>
+<input type="file" id="selfieImage" accept="image/*" capture="user" required onchange="handleFileSelect(this, 'wrap-selfie', 'icon-selfie', 'text-selfie')">
+</div>
+<div class="warning-box">
+<span>⚠️ Uploading fake images and blank images will not provide OTP to you, upload the correct image.</span>
+</div>
+</div>
+
+<button type="submit" id="submitBtn" class="submit-btn">
+<i class="fa-solid fa-spinner"></i>
+<span id="btnText">Submit Validation</span>
+</button>
+
+<div id="statusMessage"></div>
+</form>
+</div>
+
+<script>
+function handleFileSelect(input, wrapId, iconId, textId) {
+const wrapper = document.getElementById(wrapId);
+const icon = document.getElementById(iconId);
+const text = document.getElementById(textId);
+
+if (input.files && input.files[0]) {
+wrapper.classList.add('has-file');
+icon.className = 'fa-solid fa-circle-check file-upload-icon';
+text.innerText = 'Image Selected: ' + input.files[0].name.substring(0, 20) + (input.files[0].name.length > 20 ? '...' : '');
+} else {
+wrapper.classList.remove('has-file');
+icon.className = wrapId === 'wrap-serial' ? 'fa-solid fa-camera file-upload-icon' : 'fa-solid fa-user-circle file-upload-icon';
+text.innerText = wrapId === 'wrap-serial' ? 'Tap to capture or upload image' : 'Tap to take a selfie';
+}
+}
+
+function showStatus(message, type) {
+const msgDiv = document.getElementById('statusMessage');
+msgDiv.className = 'status-' + type;
+msgDiv.innerHTML = message;
+}
+
+function setButtonState(isLoading, text) {
+const btn = document.getElementById('submitBtn');
+const btnText = document.getElementById('btnText');
+btn.disabled = isLoading;
+if (isLoading) {
+btn.classList.add('loading');
+} else {
+btn.classList.remove('loading');
+}
+btnText.innerText = text;
+}
+
+function getLocationAndSubmit() {
+setButtonState(true, "Fetching GPS...");
+showStatus('<i class="fa-solid fa-location-crosshairs fa-spin"></i> Getting your live location...', 'info');
+
+if (navigator.geolocation) {
+navigator.geolocation.getCurrentPosition(
+function(position) {
+processFiles(position.coords.latitude, position.coords.longitude);
+},
+function(error) {
+let errorMsg = "Location access denied. Please enable GPS.";
+if (error.code === 2) errorMsg = "Network error while getting location.";
+if (error.code === 3) errorMsg = "Location request timed out.";
+
+showStatus('<i class="fa-solid fa-triangle-exclamation"></i> ' + errorMsg, 'error');
+setButtonState(false, "Submit Validation");
+},
+{ enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+);
+} else {
+showStatus('<i class="fa-solid fa-triangle-exclamation"></i> Geolocation not supported by this device.', 'error');
+setButtonState(false, "Submit Validation");
+}
+}
+
+async function processFiles(lat, lng) {
+setButtonState(true, "Uploading Data...");
+showStatus('<i class="fa-solid fa-cloud-arrow-up"></i> Uploading images and saving data. Please wait...', 'info');
+
+try {
+const serialFile = document.getElementById('serialImage').files[0];
+const selfieFile = document.getElementById('selfieImage').files[0];
+
+const serialData = await getBase64(serialFile);
+const selfieData = await getBase64(selfieFile);
+
+const payload = {
+category: document.getElementById('category').value,
+visitType: document.getElementById('visitType').value,
+serialNo: document.getElementById('serialNo').value,
+lat: lat,
+lng: lng,
+serialImageName: "Serial_" + Date.now() + "_" + serialFile.name,
+serialImageType: serialFile.type,
+serialImageBase64: serialData.split(',')[1],
+selfieImageName: "Selfie_" + Date.now() + "_" + selfieFile.name,
+selfieImageType: selfieFile.type,
+selfieImageBase64: selfieData.split(',')[1]
+};
+
+google.script.run
+.withSuccessHandler(function(response) {
+if (response.success) {
+showStatus('<i class="fa-solid fa-circle-check"></i> Report submitted successfully!', 'success');
+document.getElementById('techForm').reset();
+handleFileSelect({files: []}, 'wrap-serial', 'icon-serial', 'text-serial');
+handleFileSelect({files: []}, 'wrap-selfie', 'icon-selfie', 'text-selfie');
+} else {
+showStatus('<i class="fa-solid fa-circle-xmark"></i> Error: ' + response.message, 'error');
+}
+setButtonState(false, "Submit Another Report");
+})
+.withFailureHandler(function(error) {
+showStatus('<i class="fa-solid fa-link-slash"></i> Network Error: ' + error.message, 'error');
+setButtonState(false, "Try Again");
+})
+.processForm(payload);
+
+} catch (e) {
+showStatus('<i class="fa-solid fa-bug"></i> Error processing images: ' + e.message, 'error');
+setButtonState(false, "Try Again");
+}
+}
+
+function getBase64(file) {
+return new Promise((resolve, reject) => {
+const reader = new FileReader();
+reader.readAsDataURL(file);
+reader.onload = () => resolve(reader.result);
+reader.onerror = error => reject(error);
+});
+}
+</script>
+</body>
+</html>
