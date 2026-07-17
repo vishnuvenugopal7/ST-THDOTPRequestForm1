@@ -7,23 +7,22 @@
 <!-- Using Roboto to match the Jeeves/Flipkart ecosystem typography -->
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
 <style>
 :root {
 /* Jeeves & Flipkart Brand Palette */
---primary: #2874f0;        /* Signature Blue */
+--primary: #2874f0; /* Signature Blue */
 --primary-hover: #1c5ebd;
---jeeves-red: #ea232a;     /* Jeeves Classic Red */
---bg-color: #f1f3f6;       /* Standard ecosystem background */
+--jeeves-red: #ea232a; /* Jeeves Classic Red */
+--bg-color: #f1f3f6; /* Standard ecosystem background */
 --card-bg: #ffffff;
---text-main: #212121;      /* Deep gray/black text */
---text-muted: #878787;     /* Secondary text */
+--text-main: #212121; /* Deep gray/black text */
+--text-muted: #878787; /* Secondary text */
 --danger: #ea232a;
 --danger-bg: #fdf2f2;
 --success: #388e3c;
 --success-bg: #e8f5e9;
 --border: #e0e0e0;
---radius: 4px;             /* Sharper corners for corporate feel */
+--radius: 4px; /* Sharper corners for corporate feel */
 }
 
 body {
@@ -96,7 +95,6 @@ box-sizing: border-box;
 transition: all 0.2s ease;
 -webkit-appearance: none;
 }
-
 /* Custom Dropdown Arrow */
 select {
 background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23878787'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
@@ -314,7 +312,6 @@ function handleFileSelect(input, wrapId, iconId, textId) {
 const wrapper = document.getElementById(wrapId);
 const icon = document.getElementById(iconId);
 const text = document.getElementById(textId);
-
 if (input.files && input.files[0]) {
 wrapper.classList.add('has-file');
 icon.className = 'fa-solid fa-circle-check file-upload-icon';
@@ -357,7 +354,6 @@ function(error) {
 let errorMsg = "Location access denied. Please enable GPS.";
 if (error.code === 2) errorMsg = "Network error while getting location.";
 if (error.code === 3) errorMsg = "Location request timed out.";
-
 showStatus('<i class="fa-solid fa-triangle-exclamation"></i> ' + errorMsg, 'error');
 setButtonState(false, "Submit Validation");
 },
@@ -394,8 +390,17 @@ selfieImageType: selfieFile.type,
 selfieImageBase64: selfieData.split(',')[1]
 };
 
-google.script.run
-.withSuccessHandler(function(response) {
+// --- IMPORTANT: PASTE YOUR APPS SCRIPT URL HERE ---
+const API_URL = "https://script.google.com/macros/s/AKfycbxXRJ0oeIlcgulNxvFiKCHeohphe61BTas3wLBmwQAn-Hhp0rwTgDYmfPkyfCGIf5P1dg/exec";
+
+// Send data from GitHub to Google Apps Script
+fetch(API_URL, {
+method: 'POST',
+// Note: We do NOT use headers: {'Content-Type': 'application/json'} because it triggers CORS preflight errors in Google.
+body: JSON.stringify(payload)
+})
+.then(response => response.json())
+.then(response => {
 if (response.success) {
 showStatus('<i class="fa-solid fa-circle-check"></i> Report submitted successfully!', 'success');
 document.getElementById('techForm').reset();
@@ -406,11 +411,10 @@ showStatus('<i class="fa-solid fa-circle-xmark"></i> Error: ' + response.message
 }
 setButtonState(false, "Submit Another Report");
 })
-.withFailureHandler(function(error) {
+.catch(error => {
 showStatus('<i class="fa-solid fa-link-slash"></i> Network Error: ' + error.message, 'error');
 setButtonState(false, "Try Again");
-})
-.processForm(payload);
+});
 
 } catch (e) {
 showStatus('<i class="fa-solid fa-bug"></i> Error processing images: ' + e.message, 'error');
