@@ -1,13 +1,9 @@
-function doGet() {
-  return HtmlService.createHtmlOutputFromFile('Index')
-    .setTitle('Technician Validation Portal')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
-}
-
-function processForm(data) {
+function doPost(e) {
   try {
-    // Your specific Google Drive Folder and Google Sheet IDs
+    // Parse the JSON data sent from GitHub
+    var data = JSON.parse(e.postData.contents);
+    
+    // Your IDs
     var folderId = '1ZiLJoTqRbFAkmCIuRV9BTf9uwLD0i7eu';
     var sheetId = '1Oy-JxwmhMPfMcEo6FxiUUQJmmbPWBGB4DTBpwH65128';
 
@@ -16,13 +12,11 @@ function processForm(data) {
 
     // Decode and save Serial Number Image
     var serialBlob = Utilities.newBlob(Utilities.base64Decode(data.serialImageBase64), data.serialImageType, data.serialImageName);
-    var serialFile = folder.createFile(serialBlob);
-    var serialFileUrl = serialFile.getUrl();
+    var serialFileUrl = folder.createFile(serialBlob).getUrl();
 
     // Decode and save Selfie Image
     var selfieBlob = Utilities.newBlob(Utilities.base64Decode(data.selfieImageBase64), data.selfieImageType, data.selfieImageName);
-    var selfieFile = folder.createFile(selfieBlob);
-    var selfieFileUrl = selfieFile.getUrl();
+    var selfieFileUrl = folder.createFile(selfieBlob).getUrl();
 
     // Reverse Geocode the Lat/Long
     var address = "Location not found";
@@ -33,7 +27,6 @@ function processForm(data) {
       if (response.status === 'OK' && response.results.length > 0) {
         address = response.results[0].formatted_address;
         
-        // Extract Pincode from Google Maps response
         var addressComponents = response.results[0].address_components;
         for (var i = 0; i < addressComponents.length; i++) {
           if (addressComponents[i].types.indexOf('postal_code') > -1) {
@@ -46,20 +39,21 @@ function processForm(data) {
 
     // Append all data to the Sheet
     sheet.appendRow([
-      new Date(),
-      data.category,
-      data.visitType,
-      data.serialNo,
-      serialFileUrl,
-      selfieFileUrl,
-      data.lat,
-      data.lng,
-      address,
-      pincode
+      new Date(), data.category, data.visitType, data.serialNo,
+      serialFileUrl, selfieFileUrl, data.lat, data.lng, address, pincode
     ]);
 
-    return { success: true, message: 'Data submitted successfully!' };
+    // Return success message to GitHub
+    return ContentService.createTextOutput(JSON.stringify({ success: true, message: 'Data saved successfully!' }))
+      .setMimeType(ContentService.MimeType.JSON);
+
   } catch (error) {
-    return { success: false, message: error.toString() };
+    return ContentService.createTextOutput(JSON.stringify({ success: false, message: error.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
   }
+}
+
+// Keep this just so you can verify the URL is working if clicked directly
+function doGet(e) {
+  return ContentService.createTextOutput("API is running and ready to receive data.");
 }
